@@ -1,130 +1,112 @@
 ---
-Проект: Oqapps University
-Дата: 2026-03-21
-Версия: 1.0
+Проект: [PROJECT_NAME]
+Дата: [YYYY-MM-DD]
 Статус: Draft
-Автор: Евгений Агафонов
+Автор: [AUTHOR]
 ---
 
 # Архитектура системы
 
 ## Обзор архитектуры
 
-Веб-приложение на Next.js с бэкендом на self-hosted Supabase. Деплой фронтенда на Vercel. Архитектура — классический клиент-серверный паттерн с серверным рендерингом (SSR/SSG) и real-time коммуникацией через Supabase Realtime.
+[TODO: 2-3 предложения — какой это тип приложения (mobile / web / desktop), какой подход (клиент-сервер, BaaS, микросервисы и т.д.), какая общая логика.]
 
 **Стек технологий:**
-- Frontend: Next.js (React), TypeScript, Tailwind CSS
-- Backend: Supabase (self-hosted) — PostgreSQL, Auth, Storage, Realtime, Edge Functions
-- Deploy: Vercel (frontend), VPS (Supabase self-hosted)
-- Дизайн: Figma
+- **Frontend:** [TODO: напр. Flutter / React Native / Next.js + TypeScript + Tailwind]
+- **Backend:** [TODO: напр. Supabase (self-hosted или managed), Firebase, custom API]
+- **Deploy:** [TODO: напр. Vercel (frontend), VPS (backend), Google Play / App Store]
+- **Дизайн:** [TODO: Figma ссылка]
 
 **Принципы:**
-- Server-first рендеринг (SSR для SEO, SSG для статических страниц)
-- Row Level Security (RLS) на уровне БД для авторизации
-- Mobile-first адаптивный дизайн
-- Минимальная сложность — монолитный фронтенд, BaaS вместо кастомного бэкенда
+- [TODO: напр. Mobile-first адаптив]
+- [TODO: напр. Row Level Security на уровне БД для авторизации]
+- [TODO: напр. Минимальная сложность — BaaS вместо кастомного бэкенда]
+- [TODO: ...]
 
 ## Диаграмма
 
 ```mermaid
 graph TB
     subgraph "Client"
-        A[Next.js App<br/>Vercel] --> |SSR/SSG| B[React Components]
-        B --> C[Supabase JS Client]
+        A[TODO: App] --> B[TODO: Components / Screens]
+        B --> C[TODO: SDK клиент]
     end
 
-    subgraph "Supabase (Self-hosted VPS)"
-        D[PostgreSQL] --> E[Auth]
-        D --> F[Storage]
-        D --> G[Realtime]
-        D --> H[Edge Functions]
-        I[PostgREST API]
+    subgraph "Backend"
+        D[TODO: Database]
+        E[TODO: Auth]
+        F[TODO: Storage]
+        G[TODO: Realtime / Push]
+        H[TODO: Functions]
     end
 
-    C --> |REST API| I
+    C --> |REST / GraphQL| D
     C --> |Auth| E
-    C --> |File Upload/Download| F
-    C --> |WebSocket| G
+    C --> |Upload / Download| F
+    C --> |WebSocket / FCM| G
     C --> |HTTP| H
 
     subgraph "External"
-        J[YouTube / RuTube]
-        K[Vercel CDN]
+        I[TODO: Внешний сервис 1]
+        J[TODO: CDN]
     end
-
-    A --> K
-    B --> |Video embeds| J
 ```
 
-## Клиент (Next.js)
+## Клиент
 
 **Платформы:**
-- Web: все современные браузеры (Chrome, Safari, Firefox, Edge)
-- Адаптив: mobile (375px), tablet (768px), desktop (1440px)
+- [TODO: iOS 14+ / Android 7+ / Web (Chrome, Safari, Firefox, Edge)]
+- Адаптив: [TODO: брейкпоинты, см. DESIGN-SYSTEM.md]
 
 **Ключевые библиотеки:**
-- `next` — фреймворк (App Router)
-- `react` — UI
-- `@supabase/supabase-js` — клиент Supabase
-- `@supabase/ssr` — SSR-интеграция Supabase с Next.js
-- `tailwindcss` — стили
-- `lucide-react` или `huge-icons` — иконки
+- `[TODO: пакет]` — [TODO: для чего]
+- `[TODO: ...]` — [TODO: ...]
 
 **Структура проекта:**
 ```
+[TODO: дерево папок и краткое описание каждой]
 src/
-├── app/                    # Next.js App Router
-│   ├── (auth)/             # Группа: онбординг, регистрация, вход
-│   ├── (main)/             # Группа: главная, уроки, чат
-│   ├── layout.tsx          # Корневой layout
-│   └── globals.css         # Глобальные стили
-├── components/             # Переиспользуемые UI-компоненты
-│   ├── ui/                 # Базовые компоненты (Button, Input, Card)
-│   └── features/           # Фичевые компоненты (LessonCard, ChatMessage)
-├── lib/                    # Утилиты и клиент Supabase
-│   ├── supabase/           # Клиент, middleware, серверные утилиты
-│   └── utils.ts            # Общие утилиты
-├── types/                  # TypeScript типы
-└── hooks/                  # Custom React hooks
+├── app/            # [TODO]
+├── components/     # [TODO]
+├── lib/            # [TODO]
+└── types/          # [TODO]
 ```
 
-## Бэкенд (Supabase Self-hosted)
+## Бэкенд
 
-Supabase развёрнут на VPS через Docker Compose.
+[TODO: Описание бэкенда. Если Supabase — какие сервисы используются. Если кастомный — язык, фреймворк, где хостится.]
 
 **Компоненты:**
-- **PostgreSQL:** Основная БД — пользователи, курсы, занятия, прогресс, чаты, оплаты
-- **Auth:** Email + пароль, JWT-токены, подтверждение email
-- **Storage:** Bucket для материалов к занятиям (zip, fig, pdf), аватары пользователей
-- **Edge Functions:** Обработка webhooks оплаты, уведомления
-- **Realtime:** Чат с куратором — подписка на новые сообщения в реальном времени
+- **[TODO: Database]:** [TODO: какие основные сущности хранятся]
+- **[TODO: Auth]:** [TODO: метод (email+password, OAuth, magic link)]
+- **[TODO: Storage]:** [TODO: какие файлы и бакеты]
+- **[TODO: Functions]:** [TODO: webhooks, cron, кастомная логика]
+- **[TODO: Realtime]:** [TODO: что подписывается, зачем]
 
 ## Внешние сервисы
 
 | Сервис | Назначение | Документация |
-|--------|-----------|-------------|
-| Vercel | Хостинг и CDN для Next.js | vercel.com/docs |
-| YouTube / RuTube | Видео-материалы к занятиям (embed) | — |
-| Telegram | Контакт с поддержкой (внешняя ссылка) | — |
+|--------|-----------|--------------|
+| [TODO: напр. Vercel] | [TODO: хостинг] | [TODO: ссылка] |
+| [TODO: ...] | [TODO: ...] | [TODO: ...] |
 
 ## Потоки данных
 
-**Загрузка страницы урока:**
-1. Пользователь открывает `/lesson/[id]`
-2. Next.js SSR → запрос к Supabase (lesson + materials) с JWT
-3. RLS проверяет, есть ли у пользователя доступ (оплачено ли занятие)
-4. Рендер страницы с данными
-5. Материалы загружаются из Supabase Storage по signed URL
+### [TODO: Сценарий 1 — например, загрузка основной страницы]
+1. [TODO: действие пользователя]
+2. [TODO: что делает клиент]
+3. [TODO: что делает бэкенд]
+4. [TODO: что возвращается]
+5. [TODO: как рендерится]
 
-**Отправка сообщения в чат:**
-1. Пользователь набирает сообщение → POST в таблицу `messages`
-2. Supabase Realtime отправляет событие подписчикам (куратор)
-3. Куратор видит сообщение → отвечает → Realtime доставляет ответ студенту
+### [TODO: Сценарий 2]
+[TODO: ...]
 
 ## Безопасность
 
-- **HTTPS:** Обязательно на всех соединениях (Vercel + VPS с SSL)
-- **Аутентификация:** Supabase Auth, JWT-токены, httpOnly cookies через @supabase/ssr
-- **Авторизация:** Row Level Security (RLS) на каждой таблице — пользователь видит только свои данные
-- **Шифрование:** Пароли хешируются через bcrypt (Supabase Auth), данные в transit через TLS
-- **Rate limiting:** На уровне Supabase Edge Functions + Vercel middleware
+- **HTTPS:** [TODO: обязателен везде, сертификаты от X]
+- **Аутентификация:** [TODO: JWT / session cookies / OAuth, хранение токенов]
+- **Авторизация:** [TODO: RLS / middleware / role-based]
+- **Шифрование:** [TODO: пароли через bcrypt, данные в transit TLS, шифрование at-rest]
+- **Rate limiting:** [TODO: где и какие лимиты]
+- **Secrets management:** [TODO: .env / secrets manager, какие переменные есть]

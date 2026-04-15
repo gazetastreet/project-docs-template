@@ -1,20 +1,19 @@
 ---
-Проект: Oqapps University
-Дата: 2026-03-21
-Версия: 1.0
+Проект: [PROJECT_NAME]
+Дата: [YYYY-MM-DD]
 Статус: Draft
-Автор: Евгений Агафонов
+Автор: [AUTHOR]
 ---
 
 # Аутентификация
 
 ## Провайдеры
 
-### Email/Password
+### [TODO: Email/Password — основной метод]
 
-Основной и единственный способ аутентификации на MVP. Supabase Auth с email + пароль.
+[TODO: короткое описание. Какой сервис, какой SDK.]
 
-**Конфигурация:**
+**Конфигурация (пример для Supabase):**
 
 ```typescript
 const { data, error } = await supabase.auth.signUp({
@@ -24,18 +23,22 @@ const { data, error } = await supabase.auth.signUp({
 ```
 
 **Требования к паролю:**
-- Минимальная длина: 8 символов
-- Минимум 1 буква и 1 цифра
+- Минимальная длина: [TODO: 8] символов
+- [TODO: дополнительные требования — заглавная, цифра, спецсимвол]
 
-## Flows (Потоки)
+### [TODO: OAuth провайдеры, если есть]
+- [TODO: Google / Apple / GitHub — как настроены, redirect URL]
+
+### [TODO: Magic Link / OTP, если есть]
+- [TODO: ...]
+
+## Flows
 
 ### Sign Up (Регистрация)
 
-3-шаговая регистрация:
+[TODO: сколько шагов, какие данные собираются]
 
 ```typescript
-// Шаг 1-3: сбор данных на фронте
-// Финальный шаг: отправка в Supabase
 const { data, error } = await supabase.auth.signUp({
   email,
   password,
@@ -48,12 +51,11 @@ const { data, error } = await supabase.auth.signUp({
 ```
 
 **Шаги:**
-1. Registration 1 — ввод email
-2. Registration 2 — ввод пароля, имени
-3. Registration 3 — согласие с условиями, завершение
-4. Supabase создаёт пользователя, отправляет confirmation email
-5. Триггер создаёт запись в таблице `users` (через database trigger)
-6. Редирект на Main page
+1. [TODO: ...]
+2. [TODO: ...]
+3. [TODO: confirmation email → активация]
+4. [TODO: триггер в БД создаёт запись в `users`]
+5. [TODO: редирект на Main page]
 
 ### Sign In (Вход)
 
@@ -69,7 +71,7 @@ const { data, error } = await supabase.auth.signInWithPassword({
 ```typescript
 const { data, error } = await supabase.auth.resetPasswordForEmail(
   email,
-  { redirectTo: 'https://oqapps.com/auth/reset-password' }
+  { redirectTo: '[TODO: https://yourapp.com/auth/reset-password]' }
 );
 ```
 
@@ -82,22 +84,22 @@ const { error } = await supabase.auth.signOut();
 ## Token Management
 
 ### Access Token
-**Время жизни:** 3600 секунд (1 час)
+**Время жизни:** [TODO: 3600 секунд (1 час)]
 
 ### Refresh Token
-**Время жизни:** 30 дней
+**Время жизни:** [TODO: 30 дней]
 
 ### Token Refresh Strategy
-- `@supabase/ssr` автоматически обновляет токены через middleware
-- При истечении access token — автоматический refresh
-- При истечении refresh token — редирект на логин
+- [TODO: напр. `@supabase/ssr` автоматически обновляет токены через middleware]
+- При истечении access token — [TODO: автоматический refresh]
+- При истечении refresh token — [TODO: редирект на логин]
 
 ## Session Handling
 
-Next.js App Router + `@supabase/ssr`:
+[TODO: Как хранится сессия в конкретном фреймворке]
 
 ```typescript
-// middleware.ts — обновление сессии при каждом запросе
+// Пример middleware для Next.js + @supabase/ssr
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse } from 'next/server';
 
@@ -116,26 +118,26 @@ export async function middleware(request) {
 ### Защита маршрутов
 
 ```typescript
-// Серверный компонент — проверка авторизации
 const { data: { user } } = await supabase.auth.getUser();
-if (!user) redirect('/auth/login');
+if (!user) redirect('[TODO: /auth/login]');
 ```
 
 ## Security
 
 - HTTPS обязателен на всех соединениях
-- Cookies: httpOnly, secure, sameSite='lax'
-- CSRF: защита через sameSite cookies
-- Rate limiting: на уровне Supabase Auth (встроенный)
-- Confirmation email обязателен при регистрации
+- Cookies: `httpOnly`, `secure`, `sameSite='lax'`
+- CSRF: [TODO: как защищаемся]
+- Rate limiting: [TODO: где и какие лимиты]
+- Confirmation email: [TODO: обязателен / опционален]
 
 ## Email Configuration
 
-**SMTP:** Настраивается в Supabase Dashboard (self-hosted)
+**SMTP:** [TODO: где настраивается — Supabase Dashboard / custom SMTP]
 
 **Email Templates:**
 
 | Template | Назначение | Переменные |
-|----------|-----------|-----------|
-| Confirmation | Подтверждение email при регистрации | {{ .ConfirmationURL }} |
-| Recovery | Восстановление пароля | {{ .ConfirmationURL }} |
+|----------|------------|------------|
+| Confirmation | Подтверждение email при регистрации | `{{ .ConfirmationURL }}` |
+| Recovery | Восстановление пароля | `{{ .ConfirmationURL }}` |
+| [TODO: Magic Link] | [TODO: ...] | [TODO: ...] |
