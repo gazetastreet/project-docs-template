@@ -1,38 +1,34 @@
 ---
-Проект: Oqapps University
-Дата: 2026-03-21
-Версия: 1.0
+Проект: [PROJECT_NAME]
+Дата: [YYYY-MM-DD]
 Статус: Draft
-Автор: Евгений Агафонов
+Автор: [AUTHOR]
 ---
 
 # Дизайн-система
 
 ## Цветовая палитра
 
-### Primary (Основные цвета)
-- **Background**: `#131313` — основной фон (тёмная тема)
-- **Surface / Cards**: `#202020` — фон карточек и секций
-- **Accent (Green)**: `#8ADA91` — акцентный цвет, кнопки, прогресс, ссылки
+### Primary (основные)
+- **Background**: `[TODO: #HEX]` — основной фон
+- **Surface / Cards**: `[TODO: #HEX]` — фон карточек и секций
+- **Accent**: `[TODO: #HEX]` — акцентный цвет, CTA, ссылки
 
-### Secondary (Вторичные цвета)
-- **Text Primary**: `#FFFFFF` — основной текст
-- **Text Secondary**: `#9A9A9A` — вторичный текст, подписи
-- **Border / Divider**: `#D9D9D9` — разделители, рамки
+### Secondary (вторичные)
+- **Text Primary**: `[TODO: #HEX]`
+- **Text Secondary**: `[TODO: #HEX]`
+- **Border / Divider**: `[TODO: #HEX]`
 
-### Neutral (Нейтральные цвета)
+### Neutral (нейтральные)
 - **White**: `#FFFFFF`
-- **Gray-400**: `#9A9A9A`
-- **Gray-200**: `#D9D9D9`
-- **Dark-100**: `#202020`
-- **Dark-200**: `#131313`
+- **Gray-100 / 200 / 400**: `[TODO: ...]`
 - **Black**: `#000000`
 
-### Semantic (Семантические цвета)
-- **Success**: `#8ADA91` — совпадает с акцентным (зелёный)
-- **Warning**: `#F5A623` — предупреждения (уточнить в Figma)
-- **Error**: `#FF4D4D` — ошибки (уточнить в Figma)
-- **Info**: `#4DA6FF` — информация (уточнить в Figma)
+### Semantic
+- **Success**: `[TODO: #HEX]`
+- **Warning**: `[TODO: #HEX]`
+- **Error**: `[TODO: #HEX]`
+- **Info**: `[TODO: #HEX]`
 
 ## Типографика
 
@@ -40,79 +36,76 @@
 
 | Использование | Шрифт | Начертание |
 |---|---|---|
-| Заголовки | Manrope | Bold (700) |
-| Подзаголовки | Manrope | SemiBold (600) |
-| Основной текст | Manrope | Regular (400) |
+| Заголовки | [TODO: напр. Inter / Manrope] | Bold (700) |
+| Подзаголовки | [TODO: ...] | SemiBold (600) |
+| Основной текст | [TODO: ...] | Regular (400) |
 
 ### Размеры шрифтов и высота строки
 
-| Размер | px | Высота строки | Использование |
-|---|---|---|---|
-| H1 | 36 | 1.2 | Заголовки страниц |
-| H2 | 24 | 1.3 | Подзаголовки секций |
-| H3 | 18 | 1.3 | Заголовки карточек |
-| Body Large | 16 | 1.5 | Основной текст |
-| Body Regular | 14 | 1.5 | Описания, параграфы |
-| Body Small | 12 | 1.4 | Подписи, мета-информация |
-| Caption | 10 | 1.4 | Метки, бейджи |
+| Размер | px | Line height | Использование |
+|--------|----|--------------|---------------|
+| H1 | [TODO: 36] | [TODO: 1.2] | Заголовки страниц |
+| H2 | [TODO: 24] | [TODO: 1.3] | Подзаголовки секций |
+| H3 | [TODO: 18] | [TODO: 1.3] | Заголовки карточек |
+| Body Large | [TODO: 16] | 1.5 | Основной текст |
+| Body Regular | [TODO: 14] | 1.5 | Описания |
+| Body Small | [TODO: 12] | 1.4 | Подписи, мета |
+| Caption | [TODO: 10] | 1.4 | Метки, бейджи |
 
 ## Отступы и сетка
 
 ### Основная сетка
-- **Базовый шаг**: 4px
-- **Размер контейнера**: 1440px (desktop), 768px (tablet), 375px (mobile)
-- **Маржин контейнера**: 16px (mobile), 24px (tablet), 32px+ (desktop)
+- **Базовый шаг:** [TODO: 4px / 8px]
+- **Ширина контейнера:** [TODO: desktop / tablet / mobile]
+- **Margin контейнера:** [TODO: mobile 16 / tablet 24 / desktop 32]
 
 ### Шкала отступов (Spacing Scale)
 ```
-xs:  4px
-sm:  8px
-md:  16px
-lg:  24px
-xl:  36px
-2xl: 52px
-3xl: 64px
+xs:  [TODO: 4px]
+sm:  [TODO: 8px]
+md:  [TODO: 16px]
+lg:  [TODO: 24px]
+xl:  [TODO: 36px]
+2xl: [TODO: 52px]
+3xl: [TODO: 64px]
 ```
 
 ## Скругления (Border Radius)
 
 ```
-sm:  8px   — мелкие элементы (чипы, бейджи)
-md:  16px  — карточки, кнопки, инпуты
-lg:  32px  — крупные кнопки, секции
-full: 200px — аватары, круглые иконки
+sm:   [TODO: 8px]   — мелкие элементы
+md:   [TODO: 16px]  — карточки, кнопки, инпуты
+lg:   [TODO: 32px]  — крупные кнопки
+full: 9999px — аватары, круглые иконки
 ```
 
 ## Иконки
 
-- **Набор**: Huge Icons
-- **Стили**: Outline (основной), Solid (активное состояние), Bulk (декоративный)
-- **Размеры**: 16px, 24px, 32px
-- **Примеры**:
-  - `Huge-icon/arrows/outline/arrow-right` — навигация
-  - `Huge-icon/files and folder/bulk/file 04` — файлы
-  - `Huge-icon/arrows/outline/download` — скачивание
-  - `Huge-icon/weather/solid/sun` — тема/настройки
+- **Набор:** [TODO: напр. Lucide / Huge Icons / Material Symbols]
+- **Стили:** [TODO: Outline / Solid / Duotone]
+- **Размеры:** [TODO: 16px, 24px, 32px]
 
 ## Анимации
 
-### Длительность анимаций
-- **Fast**: 150ms — hover-эффекты, микровзаимодействия
-- **Normal**: 300ms — переходы между состояниями
-- **Slow**: 500ms — появление модальных окон, переходы страниц
+### Длительность
+- **Fast:** 150ms — hover, микровзаимодействия
+- **Normal:** 300ms — переходы между состояниями
+- **Slow:** 500ms — модалки, переходы страниц
 
-### Easing функции
-- **Ease In Out**: `cubic-bezier(0.4, 0, 0.2, 1)` — основной
-- **Ease Out**: `cubic-bezier(0, 0, 0.2, 1)` — появление элементов
-- **Ease In**: `cubic-bezier(0.4, 0, 1, 1)` — уход элементов
+### Easing
+- **Ease In Out:** `cubic-bezier(0.4, 0, 0.2, 1)` — основной
+- **Ease Out:** `cubic-bezier(0, 0, 0.2, 1)` — появление
+- **Ease In:** `cubic-bezier(0.4, 0, 1, 1)` — уход
 
 ## Адаптивные брейкпоинты
 
 | Брейкпоинт | Ширина | Описание |
-|---|---|---|
-| Mobile | 375px | Основной мобильный |
-| Tablet | 768px | Планшет |
-| Desktop | 1440px | Десктоп |
+|------------|--------|----------|
+| Mobile | [TODO: 375px] | [TODO: ...] |
+| Tablet | [TODO: 768px] | [TODO: ...] |
+| Desktop | [TODO: 1440px] | [TODO: ...] |
 
-## Ссылки и источники
-- [Figma: Платформа - разработка](https://www.figma.com/design/1wwoZwKI73mKYjQiHSX1fS/)
+## Ссылки
+
+- Figma: [TODO: ссылка на файл макетов]
+- Tokens (если есть Design Tokens / Tailwind config): [TODO: путь]

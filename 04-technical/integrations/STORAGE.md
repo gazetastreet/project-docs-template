@@ -1,9 +1,8 @@
 ---
-Проект: Oqapps University
-Дата: 2026-03-21
-Версия: 1.0
+Проект: [PROJECT_NAME]
+Дата: [YYYY-MM-DD]
 Статус: Draft
-Автор: Евгений Агафонов
+Автор: [AUTHOR]
 ---
 
 # Файловое хранилище
@@ -11,111 +10,110 @@
 ## Бакеты
 
 | Бакет | Назначение | Публичный | Max Size | Retention |
-|-------|-----------|----------|----------|-----------|
-| avatars | Аватары пользователей | Да | 5MB | Бессрочно |
-| lesson-materials | Материалы к занятиям (zip, fig, pdf) | Нет | 100MB | Бессрочно |
+|-------|-----------|-----------|----------|-----------|
+| [TODO: avatars] | [TODO: Аватары пользователей] | Да | [TODO: 5MB] | [TODO: Бессрочно / N дней] |
+| [TODO: ...] | [TODO: ...] | Нет | [TODO: 100MB] | [TODO: ...] |
 
 ### Создание бакетов
 
 ```typescript
-// Аватары — публичный бакет
-await supabase.storage.createBucket('avatars', {
+// Пример: публичный бакет
+await supabase.storage.createBucket('[TODO: bucket_name]', {
   public: true,
-  fileSizeLimit: 5 * 1024 * 1024, // 5MB
-  allowedMimeTypes: ['image/jpeg', 'image/png', 'image/webp']
+  fileSizeLimit: [TODO: 5] * 1024 * 1024,
+  allowedMimeTypes: ['[TODO: image/jpeg]', '[TODO: image/png]']
 });
 
-// Материалы к занятиям — приватный бакет
-await supabase.storage.createBucket('lesson-materials', {
+// Пример: приватный бакет
+await supabase.storage.createBucket('[TODO: bucket_name]', {
   public: false,
-  fileSizeLimit: 100 * 1024 * 1024 // 100MB
+  fileSizeLimit: [TODO: 100] * 1024 * 1024
 });
 ```
 
 ## Политики доступа
 
-### Аватары (публичный доступ на чтение)
+### [TODO: Публичный бакет — например, avatars]
 
 ```sql
--- Все могут видеть аватары
-CREATE POLICY "Public avatar access"
+-- Все могут читать
+CREATE POLICY "Public [TODO: bucket] access"
   ON storage.objects FOR SELECT
-  USING (bucket_id = 'avatars');
+  USING (bucket_id = '[TODO: bucket_name]');
 
--- Пользователь загружает/обновляет только свой аватар
-CREATE POLICY "Users can upload own avatar"
+-- Пользователь загружает/обновляет только в свою папку
+CREATE POLICY "Users can upload own [TODO: ...]"
   ON storage.objects FOR INSERT
   WITH CHECK (
-    bucket_id = 'avatars'
-    AND (storage.foldername(name))[1] = auth.uid()::text
-  );
-
-CREATE POLICY "Users can update own avatar"
-  ON storage.objects FOR UPDATE
-  USING (
-    bucket_id = 'avatars'
+    bucket_id = '[TODO: bucket_name]'
     AND (storage.foldername(name))[1] = auth.uid()::text
   );
 ```
 
-### Материалы к занятиям (приватный доступ)
+### [TODO: Приватный бакет]
 
 ```sql
--- Доступ к материалам только для оплативших занятие
-CREATE POLICY "Paid lesson materials access"
+-- Доступ только если выполняется бизнес-условие (оплата / право доступа)
+CREATE POLICY "[TODO: ...] access"
   ON storage.objects FOR SELECT
   USING (
-    bucket_id = 'lesson-materials'
+    bucket_id = '[TODO: bucket]'
     AND EXISTS (
-      SELECT 1 FROM lesson_materials lm
-      JOIN payments p ON p.lesson_id = lm.lesson_id
-      WHERE lm.storage_path = name
-      AND p.user_id = auth.uid()
-      AND p.status = 'completed'
+      SELECT 1 FROM [TODO: related_table]
+      WHERE [TODO: условие доступа]
     )
   );
 ```
 
 ## Примеры использования
 
-### Загрузка аватара
+### Загрузка файла
 
 ```typescript
 const { data, error } = await supabase.storage
-  .from('avatars')
-  .upload(`${userId}/avatar.jpg`, file, {
+  .from('[TODO: bucket]')
+  .upload(`${userId}/[TODO: filename]`, file, {
     cacheControl: '3600',
     upsert: true
   });
 ```
 
-### Скачивание материалов (signed URL)
+### Скачивание приватного файла (signed URL)
 
 ```typescript
 const { data, error } = await supabase.storage
-  .from('lesson-materials')
-  .createSignedUrl('course-1/lesson-2/sample.zip', 3600); // 1 час
+  .from('[TODO: bucket]')
+  .createSignedUrl('[TODO: path/to/file]', 3600); // 1 час
+```
+
+### Публичный URL
+
+```typescript
+const { data } = supabase.storage
+  .from('[TODO: bucket]')
+  .getPublicUrl('[TODO: path/to/file]');
 ```
 
 ## Лимиты
 
 | Параметр | Лимит |
 |----------|-------|
-| Максимальный размер аватара | 5MB |
-| Максимальный размер материала | 100MB |
-| Допустимые форматы аватара | JPEG, PNG, WebP |
+| Максимальный размер [TODO: аватара] | [TODO: 5MB] |
+| Максимальный размер [TODO: ...] | [TODO: ...] |
+| Допустимые форматы [TODO: ...] | [TODO: JPEG, PNG, WebP] |
 
 ## Структура папок
 
 ```
+[TODO: структура внутри бакетов]
 avatars/
 └── {user_id}/
     └── avatar.jpg
 
-lesson-materials/
-└── {course_slug}/
-    └── {lesson_slug}/
-        ├── sample.zip
-        ├── project.fig
-        └── guide.pdf
+[TODO: bucket_2]/
+└── [TODO: ...]
 ```
+
+## Ссылки
+
+- [Supabase Storage docs](https://supabase.com/docs/guides/storage)
